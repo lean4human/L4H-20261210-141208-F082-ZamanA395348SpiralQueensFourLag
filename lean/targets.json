@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141208-F082-ZamanA395348SpiralQueensFourLag",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the alternating greedy queen placement on the integer square lattice whose cells are numbered by the square spiral starting at $0$ at the origin. Black moves first. On each turn the player places a queen in the least-numbered unoccupied cell that is unattacked by all opposing queens already placed. Let $a(n)$ denote the label of the cell occupied by Black on Black's $(n+1)$-st move, so $a(0)=0$. Prove that the infinite sequence of moves exists uniquely and satisfies $a(n+4)=a(n)+8n+34$ for every integer $n\\ge 2$.",
+          "title": "Zaman's OEIS A395348 conjecture on the spiral queens recurrence",
+          "value": "With the values at indices 2 through 5, the recurrence determines every Black placement from index 2 onward and captures the global behavior of the alternating greedy queen process from its local move rule."
+        },
+        "zh": {
+          "statement": "在整数方格上，沿方形螺旋从原点的编号 $0$ 开始为各格编号。黑方和红方轮流放置皇后，黑方先行。每次选择尚未被占据且不受任何已放置的对方皇后攻击的格子中编号最小的一个。设 $a(n)$ 为黑方第 $n+1$ 次落子所在格的编号，因此 $a(0)=0$。证明该无限落子序列存在且唯一，并对每个整数 $n\\ge 2$ 满足 $a(n+4)=a(n)+8n+34$。",
+          "title": "Zaman 的 OEIS A395348 方形螺旋皇后递推猜想",
+          "value": "递推式结合下标 2 至 5 的初值即可确定自下标 2 起的全部黑方落子编号，刻画这一交替贪心皇后过程由局部落子规则产生的整体规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rahid Zaman"
+        ],
+        "locator": "OEIS A395348, FORMULA, conjecture attributed to Rahid Zaman on November 18, 2026. The sequence description and OFFSET 0,2 define the alternating play and indexing.",
+        "path": "README.md",
+        "prior_credit": "Jonas Karlsson and N. J. A. Sloane contributed the OEIS sequence on April 20, 2026. Rahid Zaman proposed the recurrence in FORMULA on November 18, 2026. The TrureTuring fixed declaration SpiralQueens.a395348_four_lag proves the existence and uniqueness of the complete least-label play and the recurrence for every such play, with Black at turn 2n.",
+        "revision": "3b2cee1c8cf68ae35be1b3e81159a1d05a389927",
+        "sha256": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112"
+      },
+      "state": "preparing",
+      "target_digest": "6c358877aaafbdde78e5fafe588c4e67aa2b9f9a87117b37e23756dd3a5460a2"
+    }
+  }
 }
