@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the alternating greedy queen placement on the integer square lattice whose cells are numbered by the square spiral starting at $0$ at the origin.",
+      "id": "integer-board-origin",
+      "lean_fragment": "def ZamanA395348.IsCell (n : ℕ) (p : ℤ × ℤ) : Prop :=\n  (n = 0 ∧ p = (0, 0)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $r$, the ring $\\max(|x|,|y|)=r$ has $8r$ cells and starts at label $(2r-1)^2$ at $(r,1-r)$.",
+      "id": "positive-shells",
+      "lean_fragment": "def ZamanA395348.shellPoint (r d : ℤ) : ℤ × ℤ :=\n  if d < 2*r then (r, d-r+1)\n  else if d < 4*r then (3*r-1-d, r)\n  else if d < 6*r then (-r, 5*r-1-d)\n  else (d-7*r+1, -r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Queens attack along a shared row, column or either diagonal.",
+      "id": "queen-attacks",
+      "lean_fragment": "q.1 = p.1 ∨ q.2 = p.2 ∨ q.1 + q.2 = p.1 + p.2 ∨ q.1 - q.2 = p.1 - p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Previously placed queens stay in their cells, and a queen of either color prevents reuse of its cell.",
+      "id": "persistent-occupancy",
+      "lean_fragment": "∀ j : ℕ, j < t → moves j ≠ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Only earlier queens of the opposite color impose attack restrictions.",
+      "id": "opposing-previous-turns",
+      "lean_fragment": "((j : ℤ)%2 ≠ (t : ℤ)%2 → ¬ ZamanA395348.LabelAttacks (moves j) n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On each turn the player places a queen in the least-numbered unoccupied cell that is unattacked by all opposing queens already placed.",
+      "id": "least-legal-label",
+      "lean_fragment": "∀ t : ℕ, ZamanA395348.Legal moves t (moves t) ∧\n    ∀ n : ℕ, n < moves t → ¬ ZamanA395348.Legal moves t n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $m(t)$ is the label at turn $t\\in\\mathbb{N}$, with Black on even turns, then $a(n)=m(2n)$.",
+      "id": "black-sequence-index",
+      "lean_fragment": "moves (2*(n+4)) = moves (2*n) + 8*n + 34",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ denote the label of the cell occupied by Black on Black's $(n+1)$-st move, so $a(0)=0$.",
+      "id": "initial-black-placement",
+      "lean_fragment": "∀ t : ℕ, ZamanA395348.Legal moves t (moves t) ∧\n    ∀ n : ℕ, n < moves t → ¬ ZamanA395348.Legal moves t n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the infinite sequence of moves exists uniquely",
+      "id": "unique-infinite-play",
+      "lean_fragment": "(∃! moves : ℕ → ℕ, ZamanA395348.Greedy moves)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $a(n+4)=a(n)+8n+34$ for every integer $n\\ge 2$.",
+      "id": "four-lag-recurrence",
+      "lean_fragment": "∀ moves : ℕ → ℕ, ZamanA395348.Greedy moves → ∀ n : ℕ, 2 ≤ n →\n      moves (2*(n+4)) = moves (2*n) + 8*n + 34",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b2cee1c8cf68ae35be1b3e81159a1d05a389927",
+  "reading": {
+    "en": {
+      "contribution": "The target gives explicit spiral coordinates and both colors’ least-label move rule. It states unique infinite play together with the positive recurrence for every Black index at least two.",
+      "credit": "Jonas Karlsson and N. J. A. Sloane supplied OEIS A395348 on April 20, 2026. Rahid Zaman proposed the recurrence on November 18, 2026. The fixed TrureTuring theorem supplies the complete formal solution.",
+      "motivation": "The four-lag law links the local placement rule to the entire Black subsequence. The four values from index two through five determine all later Black labels through the recurrence.",
+      "statement": "Consider the alternating greedy queen placement on the integer square lattice whose cells are numbered by the square spiral starting at $0$ at the origin. Black moves first. On each turn the player places a queen in the least-numbered unoccupied cell that is unattacked by all opposing queens already placed. Let $a(n)$ denote the label of the cell occupied by Black on Black's $(n+1)$-st move, so $a(0)=0$. Prove that the infinite sequence of moves exists uniquely and satisfies $a(n+4)=a(n)+8n+34$ for every integer $n\\ge 2$.",
+      "title": "Zaman's OEIS A395348 conjecture on the spiral queens recurrence"
+    },
+    "zh": {
+      "contribution": "冻结目标明确给出方形螺旋坐标和双方选择最小合法编号的规则，并一同陈述无限对局的唯一存在性和从黑方下标二起成立的四步递推。",
+      "credit": "Jonas Karlsson 与 N. J. A. Sloane 于 2026 年 4 月 20 日提交 OEIS 数列 A395348。Rahid Zaman 于 2026 年 11 月 18 日提出该递推猜想。完整形式化解答由固定版本的 TrureTuring 定理给出。",
+      "motivation": "四步递推把逐回合的贪心规则与整个黑方数列联系起来。给定黑方下标二至五的四个初值，就能据此确定此后所有黑方落子编号。",
+      "statement": "在整数方格上，沿方形螺旋从原点的编号 $0$ 开始为各格编号。黑方和红方轮流放置皇后，黑方先行。每次选择尚未被占据且不受任何已放置的对方皇后攻击的格子中编号最小的一个。设 $a(n)$ 为黑方第 $n+1$ 次落子所在格的编号，因此 $a(0)=0$。证明该无限落子序列存在且唯一，并对每个整数 $n\\ge 2$ 满足 $a(n+4)=a(n)+8n+34$。",
+      "title": "Zaman 的 OEIS A395348 方形螺旋皇后递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141208-F082-ZamanA395348SpiralQueensFourLag",
+  "review_scope": {
+    "boundary_cases": "Zero is the origin and first Black label. The first positive ring has eight cells. The recurrence starts at Black index two and includes that index.",
+    "correspondence": {
+      "conclusion": "The target asserts a unique total greedy play and the stated four-lag equality for all such plays at every permitted Black index.",
+      "correspondence": "Even natural turns give the zero-based Black sequence. The positive equality in the frozen target has lag four, coefficient eight and additive constant thirty-four.",
+      "definitions": "The frozen manuscript’s coordinate convention and the target’s integer shell graph give the same square spiral. Queen lines, persistent occupancy and least-label choice agree with the described game.",
+      "hypotheses": "The board is an infinite integer lattice. Black moves first, previous placements remain occupied, and each move avoids earlier opposing attacks. The recurrence has the inclusive lower bound of two.",
+      "reviewer": "site-review-XTqZO21DRmG9PbSfDEfb8pkUts8H9l0j4zsea1NmBkA",
+      "scope": "The frozen proposition covers the full Black recurrence. The source’s Red sequence cross-reference records a related sequence. Unique play makes the literal process explicit in the target.",
+      "source_statement": "The A395348 sequence description gives the two-color play, OFFSET gives zero-based indexing, and FORMULA attributes the four-lag conjecture to Rahid Zaman."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own geometry and legality. The positive proof candidate uses the separately pinned TrureTuring theorem via an equivalence of greedy predicates.",
+    "domains": "Labels, turns, shell offsets and Black indices are natural numbers. Coordinates are integers, and positive radii are obtained by adding one to a natural shell index.",
+    "nonvacuity": "The unique-existence conjunct gives a full play and the lower bound permits index two. At each turn finitely many earlier positions and attack lines leave available cells.",
+    "preparer": "site-publication-3b2cee1c8cf68ae35be1b3e81159a1d05a389927",
+    "reviewer": "site-review-XTqZO21DRmG9PbSfDEfb8pkUts8H9l0j4zsea1NmBkA",
+    "source_sha256": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112",
+    "target_digest": "6c358877aaafbdde78e5fafe588c4e67aa2b9f9a87117b37e23756dd3a5460a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rahid Zaman"
+    ],
+    "locator": "OEIS A395348, FORMULA, conjecture attributed to Rahid Zaman on November 18, 2026. The sequence description and OFFSET 0,2 define the alternating play and indexing.",
+    "path": "README.md",
+    "prior_credit": "Jonas Karlsson and N. J. A. Sloane contributed the OEIS sequence on April 20, 2026. Rahid Zaman proposed the recurrence in FORMULA on November 18, 2026. The TrureTuring fixed declaration SpiralQueens.a395348_four_lag proves the existence and uniqueness of the complete least-label play and the recurrence for every such play, with Black at turn 2n.",
+    "revision": "3b2cee1c8cf68ae35be1b3e81159a1d05a389927",
+    "sha256": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112"
+  },
+  "source_digest": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112",
+  "sources": {
+    "README.md": {
+      "sha256": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- A square ring of radius r, measured from (r, 1-r).\ndef ZamanA395348.shellPoint (r d : ℤ) : ℤ × ℤ :=\n  if d < 2*r then (r, d-r+1)\n  else if d < 4*r then (3*r-1-d, r)\n  else if d < 6*r then (-r, 5*r-1-d)\n  else (d-7*r+1, -r)\n\n-- The graph of the square spiral numbered from zero.\ndef ZamanA395348.IsCell (n : ℕ) (p : ℤ × ℤ) : Prop :=\n  (n = 0 ∧ p = (0, 0)) ∨\n    ∃ k d : ℕ, n = (2*k+1)*(2*k+1)+d ∧ d < 8*(k+1) ∧\n      p = ZamanA395348.shellPoint ((k : ℤ)+1) (d : ℤ)\n\ndef ZamanA395348.Attacks (q p : ℤ × ℤ) : Prop :=\n  q.1 = p.1 ∨ q.2 = p.2 ∨ q.1 + q.2 = p.1 + p.2 ∨ q.1 - q.2 = p.1 - p.2\n\ndef ZamanA395348.LabelAttacks (q p : ℕ) : Prop :=\n  ∃ a b : ℤ × ℤ,\n    ZamanA395348.IsCell q a ∧ ZamanA395348.IsCell p b ∧ ZamanA395348.Attacks a b\n\n-- Even turns are Black and odd turns are Red.\ndef ZamanA395348.Legal (moves : ℕ → ℕ) (t n : ℕ) : Prop :=\n  ∀ j : ℕ, j < t → moves j ≠ n ∧\n    ((j : ℤ)%2 ≠ (t : ℤ)%2 → ¬ ZamanA395348.LabelAttacks (moves j) n)\n\ndef ZamanA395348.Greedy (moves : ℕ → ℕ) : Prop :=\n  ∀ t : ℕ, ZamanA395348.Legal moves t (moves t) ∧\n    ∀ n : ℕ, n < moves t → ¬ ZamanA395348.Legal moves t n\n\ndef wishpool_target_prop : Prop :=\n  (∃! moves : ℕ → ℕ, ZamanA395348.Greedy moves) ∧\n    ∀ moves : ℕ → ℕ, ZamanA395348.Greedy moves → ∀ n : ℕ, 2 ≤ n →\n      moves (2*(n+4)) = moves (2*n) + 8*n + 34\n",
+    "state": "preparing",
+    "target_digest": "6c358877aaafbdde78e5fafe588c4e67aa2b9f9a87117b37e23756dd3a5460a2"
+  },
+  "target_id": "proposition"
+}
