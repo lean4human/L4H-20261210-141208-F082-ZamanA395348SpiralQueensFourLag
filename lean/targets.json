@@ -24,6 +24,30 @@
           "value": "递推式结合下标 2 至 5 的初值即可确定自下标 2 起的全部黑方落子编号，刻画这一交替贪心皇后过程由局部落子规则产生的整体规律。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is the origin and first Black label. The first positive ring has eight cells. The recurrence starts at Black index two and includes that index.",
+        "correspondence": {
+          "conclusion": "The target asserts a unique total greedy play and the stated four-lag equality for all such plays at every permitted Black index.",
+          "correspondence": "Even natural turns give the zero-based Black sequence. The positive equality in the frozen target has lag four, coefficient eight and additive constant thirty-four.",
+          "definitions": "The frozen manuscript’s coordinate convention and the target’s integer shell graph give the same square spiral. Queen lines, persistent occupancy and least-label choice agree with the described game.",
+          "hypotheses": "The board is an infinite integer lattice. Black moves first, previous placements remain occupied, and each move avoids earlier opposing attacks. The recurrence has the inclusive lower bound of two.",
+          "reviewer": "site-review-XTqZO21DRmG9PbSfDEfb8pkUts8H9l0j4zsea1NmBkA",
+          "scope": "The frozen proposition covers the full Black recurrence. The source’s Red sequence cross-reference records a related sequence. Unique play makes the literal process explicit in the target.",
+          "source_statement": "The A395348 sequence description gives the two-color play, OFFSET gives zero-based indexing, and FORMULA attributes the four-lag conjecture to Rahid Zaman."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own geometry and legality. The positive proof candidate uses the separately pinned TrureTuring theorem via an equivalence of greedy predicates.",
+        "domains": "Labels, turns, shell offsets and Black indices are natural numbers. Coordinates are integers, and positive radii are obtained by adding one to a natural shell index.",
+        "evidence": {
+          "audit_sha256": "284ab051b58ea938cb69ac8a90433029aebf2942ee30afb28a27a489d902ff3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2277a2a44952f33628084f3d6ddee64c86e1d49401368abe5c54e6469ee1570"
+        },
+        "nonvacuity": "The unique-existence conjunct gives a full play and the lower bound permits index two. At each turn finitely many earlier positions and attack lines leave available cells.",
+        "preparer": "site-publication-3b2cee1c8cf68ae35be1b3e81159a1d05a389927",
+        "reviewer": "site-review-XTqZO21DRmG9PbSfDEfb8pkUts8H9l0j4zsea1NmBkA",
+        "source_sha256": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112",
+        "target_digest": "6c358877aaafbdde78e5fafe588c4e67aa2b9f9a87117b37e23756dd3a5460a2"
+      },
       "source": {
         "authors": [
           "Rahid Zaman"
@@ -34,7 +58,7 @@
         "revision": "3b2cee1c8cf68ae35be1b3e81159a1d05a389927",
         "sha256": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c358877aaafbdde78e5fafe588c4e67aa2b9f9a87117b37e23756dd3a5460a2"
     }
   }
