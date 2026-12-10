@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both axes admit negative coordinates. The zero label has its own disjunct and every positive shell starts above zero.",
+      "clause": "integer-board-origin",
+      "conclusion": "The zero label is paired with the coordinate origin, and the other disjunct covers positive labels.",
+      "definitions": "The integer product is the infinite square lattice and the zero-label disjunct assigns it the origin.",
+      "dependencies": "The source gives the spiral by reference to A308884 and A274641. The target supplies the coordinate relation explicitly.",
+      "hypotheses": "The sequence description specifies zero-based labels on the square spiral, with no finite board restriction.",
+      "nonvacuity": "The cell at the origin supplies the first possible label of the game before any queen has been placed.",
+      "quantifiers": "The cell relation ranges over every natural label and every point with two integer coordinates.",
+      "scope_and_credit": "A395348 gives the board and label convention. The explicit integer grid is part of the Lean4Human formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four half-open offset intervals allocate each corner once. At radius one the first four offsets give (1,0), (1,1), (0,1) and (−1,1).",
+      "clause": "positive-shells",
+      "conclusion": "Offset zero gives the point (r, 1−r). The squared start is (2k+1) squared, equivalent to (2r−1) squared.",
+      "definitions": "The four branches traverse the east, north, west and south sides counterclockwise. IsCell supplies the starting label and adds the offset.",
+      "dependencies": "The source references the zero-based square spiral. The frozen rule and IsCell specify its coordinates and labels using integer and natural arithmetic.",
+      "hypotheses": "The shell coordinates in this clause use positive radius and offsets from zero through one less than eight times that radius.",
+      "nonvacuity": "Radius one starts at label one and contains eight offsets. Consecutive positive ring starts differ by the previous ring size.",
+      "quantifiers": "Every positive integer radius is represented by k plus one for a natural k, and the bounded offset d is natural.",
+      "scope_and_credit": "The coordinates choose an orientation for the source spiral. This shell description defines the board used by the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coincident pair satisfies coordinate alignment. Occupancy is separately excluded for either color before a placement can be legal.",
+      "clause": "queen-attacks",
+      "conclusion": "The four disjuncts exhaust row, column and diagonal alignment, agreeing with the archived interpretation of queen attacks.",
+      "definitions": "A common first or second coordinate gives a column or row. Common sum or difference gives the two diagonal directions.",
+      "dependencies": "LabelAttacks uses IsCell to interpret label pairs geometrically. The fixed upstream Attacks uses these same four disjuncts.",
+      "hypotheses": "The game applies this geometric test against earlier opposing queens, as expressed separately by Legal.",
+      "nonvacuity": "A distinct pair can share an attacking line. Distinct pairs with unequal coordinates, sums and differences pass this test.",
+      "quantifiers": "The attack relation is defined for any two integer lattice points, and LabelAttacks relates their natural-number labels.",
+      "scope_and_credit": "Queen attacks specify the A395348 placement rule. The coordinate tests implement the recorded two-color convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Turn zero has no earlier occupants. At later turns every earlier index, including the immediately preceding one, is checked.",
+      "clause": "persistent-occupancy",
+      "conclusion": "An allowed label differs from every earlier move label, implementing an unoccupied cell in the source game.",
+      "definitions": "The move history permanently records one occupied spiral label for each earlier queen.",
+      "dependencies": "The zero-based label relation gives each physical square its own label. Legal tests occupancy directly on those labels.",
+      "hypotheses": "For this conjunct the sole restriction on j is that it is earlier than t, so both colors block reuse.",
+      "nonvacuity": "Once the origin is occupied at turn zero, it fails this conjunct at every later turn.",
+      "quantifiers": "At any natural turn t, the occupancy check ranges over every strictly earlier turn j.",
+      "scope_and_credit": "The unoccupied-cell requirement appears in both turn rules in the OEIS sequence description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first Red turn the Black placement at turn zero is checked. On later turns earlier same-color queens still occupy their cells.",
+      "clause": "opposing-previous-turns",
+      "conclusion": "A legal candidate avoids attack from all prior opposing queens, for Black and Red turns alike.",
+      "definitions": "Integer remainders modulo two encode the turn colors. Different remainders select the opposite color.",
+      "dependencies": "This clause uses LabelAttacks with the square spiral geometry. The distinct-label conjunct handles occupancy for either parity.",
+      "hypotheses": "An earlier move is subject to the attack restriction exactly when its turn parity differs from the current parity.",
+      "nonvacuity": "At turn one the queen at the origin imposes a genuine restriction on nearby distinct labels such as label one.",
+      "quantifiers": "The implication is checked for every earlier natural index j against the current natural index t.",
+      "scope_and_credit": "A395348 explicitly describes Black avoiding Red and Red avoiding Black in the sequence description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At turn zero every label is legal under the empty history, and the least possible natural label is zero.",
+      "clause": "least-legal-label",
+      "conclusion": "The two conditions say precisely that each chosen label is the least legal one at its turn.",
+      "definitions": "Greedy combines legality of the chosen label with illegality of all smaller labels in the natural label order.",
+      "dependencies": "The minimum is taken in natural label order. Which labels are legal depends on IsCell and the earlier-turn legality predicate.",
+      "hypotheses": "Legality applies to the recorded prior moves, using occupancy for both colors and attacks from opposing turns.",
+      "nonvacuity": "The outer existence obligation supplies a play whose choices are legal and least at all turns.",
+      "quantifiers": "Every natural turn is checked. At each turn every natural candidate label smaller than the selected label is checked.",
+      "scope_and_credit": "Choosing the smallest eligible label is stated expressly in the OEIS description for each of the two colors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero selects turn zero and the first Black label. Increasing the Black index by four increases the turn index by eight.",
+      "clause": "black-sequence-index",
+      "conclusion": "The two calls in the recurrence refer to Black indices n and n plus four through their corresponding even turns.",
+      "definitions": "The all-turn function is moves. The zero-based Black index n selects the value of this function at turn two times n.",
+      "dependencies": "The target arithmetic uses natural numbers. The earlier-turn legality check uses the matching parity of natural turns cast to integers.",
+      "hypotheses": "Black starts the alternating play. Thus turns with remainder zero modulo two are precisely the Black turns.",
+      "nonvacuity": "The existence conjunct supplies a full play whose even-turn labels form the sequence named in the source.",
+      "quantifiers": "Turns and Black sequence indices range over natural numbers, and the identity uses the Black subsequence at all indices in its stated range.",
+      "scope_and_credit": "The sequence description says it lists Black placements. OFFSET and the printed zero first term confirm zero-based indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive initial choice would leave zero as an earlier legal label in the number order, contradicting the Greedy condition.",
+      "clause": "initial-black-placement",
+      "conclusion": "The least legal natural label is zero, giving the printed first term as a consequence of the rules.",
+      "definitions": "The first Black placement is the turn-zero label of moves, and the spiral origin is the label zero.",
+      "dependencies": "This consequence uses the empty-history definition of Legal together with the least-choice conjunct of Greedy.",
+      "hypotheses": "There is no natural j strictly below turn zero, so every natural candidate is legal at that turn.",
+      "nonvacuity": "The target’s unique-existence conjunct supplies a complete play to which the turn-zero conclusion applies.",
+      "quantifiers": "For any greedy play, specialize the universally quantified turn to zero and compare all labels below its chosen move.",
+      "scope_and_credit": "The zero first term appears in the OEIS data. The frozen English manuscript and accepted Chinese statement both give this first term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function includes turn zero and every subsequent turn. Each turn sees only finitely many earlier placements.",
+      "clause": "unique-infinite-play",
+      "conclusion": "The first conjunct asserts that there is a complete greedy play and any complete greedy play equals it.",
+      "definitions": "A complete play is a total function on the turn indices satisfying the Greedy predicate throughout.",
+      "dependencies": "The natural label order determines at most one move from each legal history, and the fixed upstream theorem supplies the full formal result.",
+      "hypotheses": "The predicate enforces the same alternating rules on each turn with its own strictly earlier history.",
+      "nonvacuity": "After finitely many turns, earlier queens forbid finitely many occupied points and lie on finitely many attack lines. The lattice has cells outside those lines.",
+      "quantifiers": "Unique existence is quantified over functions giving a natural label at every natural turn.",
+      "scope_and_credit": "The OEIS description gives the full process. The archive and frozen target explicitly include unique existence to capture its interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed values give a(2)=18 and a(6)=68, consistent with the first permitted index. The conjecture starts at index two.",
+      "clause": "four-lag-recurrence",
+      "conclusion": "The frozen proposition asserts the positive equality with the same lag, coefficient and additive constant as Zaman’s conjecture.",
+      "definitions": "The left side selects Black’s index n plus four. The first term on the right selects Black’s index n from the same play.",
+      "dependencies": "The equality is conditional on the target’s Greedy predicate, with label arithmetic in the natural numbers.",
+      "hypotheses": "The full Greedy rule and the inclusive lower bound on the index are the only antecedents of the equality.",
+      "nonvacuity": "Unique existence of a greedy play gives a witness, and n equal to two is a valid input to the universal implication.",
+      "quantifiers": "The claim ranges over all greedy plays and every natural index at least two. Every integer in the stated range is nonnegative.",
+      "scope_and_credit": "Rahid Zaman proposed the recurrence in FORMULA on November 18, 2026. The upstream TrureTuring theorem is a later formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2277a2a44952f33628084f3d6ddee64c86e1d49401368abe5c54e6469ee1570",
+  "repository": "lean4human/L4H-20261210-141208-F082-ZamanA395348SpiralQueensFourLag",
+  "reviewer_operation": "site-review-XTqZO21DRmG9PbSfDEfb8pkUts8H9l0j4zsea1NmBkA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full A395348 entry was checked, including its sequence description, OFFSET, FORMULA and CROSSREFS. The fixed manuscript and target account for the zero-based spiral, both colors and their least legal choices, the Black subsequence and its first term, unique full play and the universal recurrence from index two. The Red, knight and single-color entries are cross-references in this source. The fixed TrureTuring declaration proves both conjuncts of the target after identifying the two greedy predicates.",
+  "source_digest": "f1ca416f4c47d7aa7ddae08294191960c9cf1720d77716b61c1aef8f996b5112",
+  "target_id": "proposition"
+}
